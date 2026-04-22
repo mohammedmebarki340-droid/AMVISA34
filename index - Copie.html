@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فيزا برو - نسهل لك سفرك</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* الهوية الحمراء المحدثة */
+        .bg-primary { background-color: #dc2626; } /* Red-600 */
+        .text-primary { color: #dc2626; }
+        .border-primary { border-color: #dc2626; }
+        
+        .hero-section {
+            position: relative;
+            background-image: url('https://images.pexels.com/photos/7144813/pexels-photo-7144813.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* طبقة حماية للنص فوق الخلفية بلون أحمر داكن */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to left, rgba(153, 27, 27, 0.85), rgba(220, 38, 38, 0.4));
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-active {
+            display: flex !important;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* تنسيق السلايدر */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            animation: fadeEffect 1s ease-in-out;
+        }
+        @keyframes fadeEffect {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- نافبار (Navigation) -->
+<nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+
+        <!-- اللوجو -->
+        <div class="flex items-center gap-3 h-16">
+           <img src="logo.png" class="h-20 scale-125 object-contain">
+            
+        </div>
+
+        <!-- الروابط -->
+        <div class="hidden md:flex gap-8 font-bold text-gray-600">
+            <a href="#home" class="hover:text-red-600 transition">الرئيسية</a>
+            <a href="#services" class="hover:text-red-600 transition">الخدمات</a>
+            <a href="#tracking" class="hover:text-red-600 transition">تتبع الطلب</a>
+        </div>
+
+        <!-- زر -->
+        <div class="flex items-center gap-3">
+            <button onclick="toggleBookingModal()" class="bg-red-600 text-white px-6 py-2 rounded-full font-bold hover:bg-red-700 transition shadow-lg shadow-red-200">
+                احجز الآن
+            </button>
+        </div>
+
+    </div>
+</nav>
+            
+            <div class="hidden md:flex gap-8 font-bold text-gray-600">
+                <a href="#home" class="hover:text-red-600 transition">الرئيسية</a>
+                <a href="#services" class="hover:text-red-600 transition">الخدمات</a>
+                <a href="#tracking" class="hover:text-red-600 transition">تتبع الطلب</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button onclick="toggleBookingModal()" class="bg-red-600 text-white px-6 py-2 rounded-full font-bold hover:bg-red-700 transition shadow-lg shadow-red-200">
+                    احجز الآن
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الصفحة الرئيسية (Hero Section with Background Image) -->
+    <section id="home" class="hero-section pt-32 pb-20 text-white min-h-[80vh] flex items-center">
+        <div class="hero-overlay"></div>
+        <div class="container mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div class="lg:w-1/2 space-y-6">
+                <h1 class="text-4xl md:text-6xl font-black leading-tight">
+                    نساعدك في استخراج <span class="text-yellow-400">الفيزا</span> بسرعة وبدون تعقيد
+                </h1>
+                <p class="text-lg opacity-90 max-w-lg leading-relaxed">
+                    وكالتنا توفر لك أفضل الحلول للحصول على تأشيرتك في وقت قياسي. فريق متخصص يتابع ملفك خطوة بخطوة.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="toggleBookingModal()" class="bg-white text-red-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-yellow-400 transition transform hover:scale-105">
+                        احجز الآن
+                    </button>
+                    <a href="https://wa.me/213541124567" target="_blank" class="flex items-center gap-2 bg-green-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-green-600 transition">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        راسلنا الآن
+                    </a>
+                </div>
+            </div>
+            
+            <!-- السلايدر (Slider) -->
+            <div class="lg:w-1/2 w-full">
+                <div class="slider-container shadow-2xl border-4 border-white/20">
+                    <img class="slide" src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&q=80&w=800" alt="سفر لأوروبا">
+                    <img class="slide" src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&q=80&w=800" alt="سفر">
+                    <img class="slide" src="https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?auto=format&fit=crop&q=80&w=800" alt="تجهيز حقائب">
+                </div>
+                <div class="flex justify-center mt-4 gap-2">
+                    <span class="w-3 h-3 bg-white/50 rounded-full cursor-pointer hover:bg-white" onclick="currentSlide(1)"></span>
+                    <span class="w-3 h-3 bg-white/50 rounded-full cursor-pointer hover:bg-white" onclick="currentSlide(2)"></span>
+                    <span class="w-3 h-3 bg-white/50 rounded-full cursor-pointer hover:bg-white" onclick="currentSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الخدمات (Services) -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-red-900 mb-16">خدماتنا المميزة</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-right">
+                <!-- فيزا سياحية -->
+                <div onclick="toggleBookingModal('سياحية')" class="p-8 border rounded-3xl hover:shadow-xl transition group cursor-pointer border-red-50 hover:border-red-400">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <i class="fas fa-plane-departure text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">فيزا سياحية</h3>
+                    <p class="text-gray-600 mb-4">تجهيز كامل لملفات الشنغن وكل الوثائق المطلوبة.</p>
+                    <span class="text-red-600 font-bold inline-flex items-center gap-2 text-sm">احجز الآن <i class="fas fa-arrow-left"></i></span>
+                </div>
+                <!-- فيزا عمل -->
+                <div onclick="toggleBookingModal('عمل')" class="p-8 border rounded-3xl hover:shadow-xl transition group cursor-pointer border-red-50 hover:border-red-400">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <i class="fas fa-briefcase text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">فيزا عمل</h3>
+                    <p class="text-gray-600 mb-4">مساعدة في توثيق عقود العمل والملفات القانونية.</p>
+                    <span class="text-red-600 font-bold inline-flex items-center gap-2 text-sm">احجز الآن <i class="fas fa-arrow-left"></i></span>
+                </div>
+                <!-- فيزا دراسة -->
+                <div onclick="toggleBookingModal('دراسة')" class="p-8 border rounded-3xl hover:shadow-xl transition group cursor-pointer border-red-50 hover:border-red-400">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center text-red-600 mb-6 group-hover:bg-red-600 group-hover:text-white transition">
+                        <i class="fas fa-graduation-cap text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">فيزا دراسة</h3>
+                    <p class="text-gray-600 mb-4">تأمين قبولات جامعية ومتابعة ملف الطالب الجامعي.</p>
+                    <span class="text-red-600 font-bold inline-flex items-center gap-2 text-sm">احجز الآن <i class="fas fa-arrow-left"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تتبع الطلب (Tracking) -->
+    <section id="tracking" class="py-20 bg-gray-100 text-center">
+        <div class="container mx-auto px-4 max-w-2xl">
+            <div class="glass-card p-8 rounded-3xl shadow-xl">
+                <h2 class="text-2xl font-bold mb-6 text-red-800">تتبع حالة طلبك 🔍</h2>
+                <div class="flex gap-2">
+                    <input type="text" id="trackInput" placeholder="أدخل رقم الطلب..." class="flex-1 p-4 border rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <button onclick="trackOrder()" class="bg-red-600 text-white px-6 rounded-xl font-bold hover:bg-red-700 transition">بحث</button>
+                </div>
+                <div id="trackResult" class="mt-8 hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- النافذة المنبثقة للاستمارة (Booking Modal) -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/60 z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl">
+            <div class="p-6 bg-red-600 text-white flex justify-between items-center">
+                <h2 class="text-2xl font-bold">استمارة الحجز</h2>
+                <button onclick="closeBookingModal()" class="text-2xl hover:rotate-90 transition"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="p-8">
+                <p class="text-gray-600 mb-6 text-center italic">املأ البيانات وسيتم تحويلك لواتساب لتأكيد الموعد</p>
+                <form id="bookingForm" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="block font-bold text-sm">الاسم</label>
+                            <input type="text" id="firstName" required placeholder="الاسم" class="w-full p-3 bg-gray-50 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-bold text-sm">اللقب</label>
+                            <input type="text" id="lastName" required placeholder="اللقب" class="w-full p-3 bg-gray-50 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="block font-bold text-sm">رقم الهاتف</label>
+                            <input type="tel" id="userPhone" required placeholder="05/06/07..." class="w-full p-3 bg-gray-50 border rounded-xl outline-none focus:ring-2 focus:ring-red-500 text-left font-mono">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-bold text-sm">الولاية</label>
+                            <input type="text" id="userState" required placeholder="الولاية" class="w-full p-3 bg-gray-50 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block font-bold text-sm">البلد المطلوب السفر إليه</label>
+                        <input type="text" id="targetCountry" required placeholder="مثلاً: فرنسا، كندا، دبي..." class="w-full p-3 bg-gray-50 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block font-bold text-sm">نوع الفيزا</label>
+                        <select id="visaType" class="w-full p-3 bg-gray-50 border rounded-xl outline-none focus:ring-2 focus:ring-red-500 font-bold">
+                            <option value="سياحية">فيزا سياحية</option>
+                            <option value="عمل">فيزا عمل</option>
+                            <option value="دراسة">فيزا دراسة</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-green-500 text-white py-4 rounded-xl font-bold text-lg hover:bg-green-600 transition shadow-lg flex items-center justify-center gap-3">
+                         إرسال عبر الواتساب <i class="fab fa-whatsapp text-2xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر -->
+    <footer class="bg-gray-900 text-gray-400 py-10 text-center border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <p class="mb-2">© 2024 فيزا برو. الرقم المباشر: 0541124567</p>
+            <div class="flex justify-center gap-4 mt-4">
+                <i class="fab fa-facebook hover:text-white cursor-pointer"></i>
+                <i class="fab fa-instagram hover:text-white cursor-pointer"></i>
+                <i class="fab fa-twitter hover:text-white cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب العائم -->
+    <a href="https://wa.me/213541124567" target="_blank" class="fixed bottom-6 right-6 w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center shadow-2xl z-50 hover:scale-110 transition">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        // نظام السلايدر
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("slide");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}    
+            slides[slideIndex-1].style.display = "block";  
+            setTimeout(showSlides, 4000); 
+        }
+
+        function currentSlide(n) {
+            slideIndex = n - 1;
+            let slides = document.getElementsByClassName("slide");
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slides[slideIndex].style.display = "block";
+        }
+
+        // نافذة الحجز
+        function toggleBookingModal(selectedType = 'سياحية') {
+            const modal = document.getElementById('bookingModal');
+            document.getElementById('visaType').value = selectedType;
+            modal.classList.remove('hidden');
+            modal.classList.add('modal-active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('modal-active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // إرسال لواتساب
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const phone = document.getElementById('userPhone').value;
+            const state = document.getElementById('userState').value;
+            const country = document.getElementById('targetCountry').value;
+            const type = document.getElementById('visaType').value;
+
+            const msg = `طلب حجز جديد من الموقع:%0A` +
+                        `👤 الاسم الكامل: ${firstName} ${lastName}%0A` +
+                        `📞 الهاتف: ${phone}%0A` +
+                        `📍 ولاية الإقامة: ${state}%0A` +
+                        `🌍 البلد المطلوب: ${country}%0A` +
+                        `🛂 نوع الفيزا: ${type}`;
+
+            window.open(`https://wa.me/213541124567?text=${msg}`, '_blank');
+            closeBookingModal();
+        });
+
+        // تتبع وهمي
+        function trackOrder() {
+            const val = document.getElementById('trackInput').value;
+            const res = document.getElementById('trackResult');
+            if(!val) return;
+            res.classList.remove('hidden');
+            res.innerHTML = `<div class="p-4 bg-red-50 text-red-700 rounded-xl">جاري معالجة رقم الطلب ${val}...</div>`;
+            setTimeout(() => {
+                res.innerHTML = `<div class="p-4 bg-green-100 text-green-800 rounded-xl font-bold border border-green-200">الطلب قيد المراجعة في القنصلية ✅</div>`;
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
